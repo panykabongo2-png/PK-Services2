@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PK Services</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b6e4f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PK Services">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#667085;--bd:#e2e5ea;--ac:#0b6e4f;--ac2:#e7f4ee;--dg:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--card:#1a1f26;--tx:#eceff3;--mu:#98a2b3;--bd:#2b323c;--ac:#3fb98a;--ac2:#173328;--dg:#f97066}}
+:root[data-theme="dark"]{--bg:#111418;--card:#1a1f26;--tx:#eceff3;--mu:#98a2b3;--bd:#2b323c;--ac:#3fb98a;--ac2:#173328;--dg:#f97066}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+button,select,input{font:inherit;color:var(--tx)}
+button{border:1px solid var(--bd);background:var(--card);padding:8px 12px;border-radius:8px;cursor:pointer}
+button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+button.on{background:var(--ac2);border-color:var(--ac);color:var(--ac)}
+button.d{color:var(--dg)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+input,select{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ln{border:1px solid var(--bd);border-radius:10px;padding:8px 10px 10px;margin-bottom:8px}
+.r2{display:grid;grid-template-columns:76px 1fr auto;gap:8px;align-items:end}
+.r2 label{margin-top:6px}
+.amt{text-align:right;margin-top:8px;font-size:14px;color:var(--mu)}
+.amt b{color:var(--tx);font-size:16px}
+input.bad{border-color:var(--dg);outline:1px solid var(--dg)}
+.tb{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border-top:1px solid var(--bd);padding:10px 0;margin-top:8px}
+.tb .tot{margin:0}
+.ov{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{color:var(--mu);font-weight:600;font-size:12px}
+.tot{font-size:18px;font-weight:700;text-align:right;margin-top:8px}
+.b{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:var(--ac2);color:var(--ac)}
+.b.x{background:#fde8e6;color:var(--dg)}
+.mu{color:var(--mu);font-size:13px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.kp div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px}
+.kp b{display:block;font-size:12px;color:var(--mu)}
+#inv{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;z-index:9}
+#inv .s{background:#fff;color:#111;max-width:640px;width:100%;padding:24px;border-radius:12px}
+#inv table td,#inv table th{color:#111;border-color:#ddd}
+.cash{border:2px solid #0b6e4f;color:#0b6e4f;font-weight:700;padding:6px 12px;display:inline-block;border-radius:6px;margin-top:12px}
+@media print{body *{visibility:hidden}#inv,#inv *{visibility:visible}#inv{position:absolute;background:#fff;padding:0;display:block!important}.np{display:none!important}}
+.bn{background:var(--ac2);color:var(--ac);border:1px solid var(--ac);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:14px}
+.bn button{padding:4px 10px;margin-left:6px}
+.bn.w,.b.w{background:#fff4e0;color:#8a5200;border-color:#e0b060}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bn.w,:root:not([data-theme="light"]) .b.w{background:#3a2c10;color:#f5c26b;border-color:#8a6a2a}}
+</style>
+</head>
+<body>
+<div class="w" id="app"><p class="mu">Chargement…</p></div>
+<div id="inv"><div class="s" id="invb"></div></div>
+<script src="/vendor/jspdf.umd.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';document.head.appendChild(s)"></script>
+<script>
+const ACT={cw:{n:"Car Wash",p:"CW"},pe:{n:"Poulet & Œufs",p:"PE"},bq:{n:"Boutique",p:"BQ"},it:{n:"Informatique",p:"IT"},rb:{n:"Restaurant & Bar",p:"RB"}};
+let db,me,admin=false,myDoc=null,users=[],invs=[],tab="new",flt="all",lines=[{d:"",q:"1",u:""}],cur="CDF",act="cw",cli="",busy=false,rst=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(n,c)=>c==="USD"?"$ "+Number(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}):Number(n).toLocaleString("fr-FR",{maximumFractionDigits:2})+" FC";
+/* Lit un nombre tapé par l'utilisateur : accepte la virgule (2,5) ou le point (2.5) et les espaces (1 500). Renvoie NaN si le texte n'est pas un nombre. */
+const num=v=>{if(typeof v==="number")return v;const s=String(v??"").trim().replace(/[\s  ]/g,"").replace(",",".");if(s==="")return 0;return/^(\d+\.?\d*|\.\d+)$/.test(s)?parseFloat(s):NaN};
+const tot=l=>l.reduce((s,x)=>{const q=num(x.q),u=num(x.u);return s+(isNaN(q)||isNaN(u)?0:q*u)},0);
+const newLine=()=>({d:"",q:"1",u:""});
+const amt=l=>{const q=num(l.q),u=num(l.u);return isNaN(q)||isNaN(u)||String(l.u).trim()===""?"—":fmt(q*u,cur)};
+/* Met à jour le montant de chaque ligne et le total pendant la saisie, sans réafficher la page (le clavier reste ouvert). */
+function recalc(){
+  lines.forEach((l,i)=>{
+    const a=document.getElementById("a"+i);if(a)a.textContent=amt(l);
+    ["q","u"].forEach(k=>{const e=document.getElementById(k+i);if(e)e.classList.toggle("bad",isNaN(num(l[k])))});
+  });
+  const t=document.getElementById("tt");if(t)t.textContent="Total : "+fmt(tot(lines),cur);
+  const n=document.getElementById("nl");if(n){const c=lines.filter(l=>l.d.trim()||String(l.u).trim()!=="").length;n.textContent=c+(c>1?" lignes":" ligne")}
+}
+/* Vérifie les lignes avant l'envoi. Renvoie les lignes valides (nombres), ou null après avoir expliqué le problème. */
+function checkLines(){
+  for(let i=0;i<lines.length;i++){
+    const l=lines[i],q=num(l.q),u=num(l.u),has=l.d.trim()!=="",empty=String(l.u).trim()==="",n="Ligne "+(i+1)+" : ";
+    if(isNaN(q)||isNaN(u)){alert(n+"quantité ou prix invalide. Utilisez seulement des chiffres (ex. 2500 ou 2,5).");return null}
+    if(!has&&empty)continue;
+    if(!has){alert(n+"ajoutez le nom du produit ou du service.");return null}
+    if(empty){alert(n+"entrez le prix unitaire (0 si c'est offert).");return null}
+    if(!(q>0)){alert(n+"la quantité doit être supérieure à 0.");return null}
+    if(cur==="CDF"&&u%1!==0&&!confirm(n+"le prix est "+fmt(u,cur)+". Est-ce correct ?"))return null;
+  }
+  return lines.filter(l=>l.d.trim()).map(l=>({d:l.d.trim(),q:num(l.q),u:num(l.u)}));
+}
+const dt=t=>new Date(t).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"});
+
+const AL="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>AL[x%AL.length]).join("")};
+const newId=()=>Date.now().toString(36)+"-"+rnd(12);
+const LS={
+  get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+/* File d'attente : les factures créées sur ce téléphone attendent ici d'être envoyées au serveur */
+let outbox=LS.get("pk_out",[]),off=!navigator.onLine,syncing=false,loginMsg="",ip=null;
+const saveOut=()=>LS.set("pk_out",outbox);
+const mineOut=()=>outbox.filter(x=>me&&x.uid===me.id);
+function allInvs(){
+  const sent=new Set(invs.map(i=>i.cid).filter(Boolean));
+  const pend=mineOut().filter(x=>!sent.has(x.cid)).map(x=>({...x,id:x.cid,pending:true}));
+  return pend.concat(invs).sort((a,b)=>b.at-a.at);
+}
+
+async function api(u,m,b){
+  let r;
+  try{r=await fetch("/api/"+u,{method:m||"GET",headers:b?{"Content-Type":"application/json"}:{},body:b?JSON.stringify(b):undefined,credentials:"same-origin"})}
+  catch(e){const x=new Error("Pas de connexion");x.net=true;throw x}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const x=new Error(j.error||"Erreur "+r.status);x.status=r.status;if(r.status>=500)x.net=true;throw x}
+  return j;
+}
+function expired(){LS.del("pk_me");me=null;loginMsg="Votre session a expiré, reconnectez-vous.";draw()}
+
+async function load(){
+  if(!me)return;
+  try{
+    invs=await api("invoices");LS.set("pk_invs_"+me.id,invs);
+    if(admin){users=await api("users");LS.set("pk_users",users)}
+    off=false;
+  }catch(e){
+    if(e.net){off=true;invs=LS.get("pk_invs_"+me.id,invs);if(admin)users=LS.get("pk_users",users)}
+    else if(e.status===401){expired();return}
+    else throw e;
+  }
+  draw();
+}
+
+/* Envoie au serveur les factures en attente, une par une. Sans réseau : elles restent en attente. */
+async function sync(){
+  if(syncing||!me)return;
+  const todo=mineOut().filter(x=>!x.rejected);
+  if(!todo.length)return;
+  syncing=true;draw();
+  let stop=false;
+  try{
+    for(const it of todo){
+      try{
+        await api("invoices","POST",{cid:it.cid,no:it.no,act:it.act,cur:it.cur,client:it.client,lines:it.lines,at:it.at});
+        outbox=outbox.filter(x=>x.cid!==it.cid);saveOut();
+      }catch(e){
+        if(e.status===401){syncing=false;expired();return}
+        if(e.status===400){it.rejected=e.message;saveOut();continue}
+        off=true;stop=true;break;
+      }
+    }
+  }finally{syncing=false}
+  if(stop)draw();else await load();
+}
+async function tick(){
+  if(!me)return;
+  const typing=/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||"");
+  await sync();
+  if(!typing)await load().catch(()=>{});
+}
+
+async function init(){
+  let u=null;
+  try{
+    const j=await api("me");
+    if(!j.user)throw Object.assign(new Error("Pas de connexion"),{net:true});
+    u=j.user;LS.set("pk_me",u);off=false;
+  }catch(e){
+    if(e.net){u=LS.get("pk_me",null);off=true}
+    else if(e.status===401)LS.del("pk_me");
+  }
+  me=u;
+  if(me){
+    admin=me.role==="admin";myDoc={name:me.name,status:"active"};tab=admin?"list":"new";
+    invs=LS.get("pk_invs_"+me.id,[]);if(admin)users=LS.get("pk_users",[]);
+    draw();                       // l'écran s'affiche tout de suite, même sans Internet
+    await sync();
+    if(!syncing&&!mineOut().filter(x=>!x.rejected).length)await load().catch(()=>{});
+    if(!window.__t)window.__t=setInterval(tick,30000);
+  }else draw();
+}
+function loginView(){
+  const n=outbox.length;
+  $("#app").innerHTML=`<div class="c" style="max-width:360px;margin:60px auto"><h1>PK Services</h1><p class="mu">Connexion</p>${loginMsg?`<p class="mu" style="color:var(--dg)">${esc(loginMsg)}</p>`:""}${n?`<p class="mu">${n} facture(s) enregistrée(s) sur ce téléphone seront envoyées après la connexion.</p>`:""}<label>Identifiant</label><input id="lu" autocomplete="username" autocapitalize="off"><label>Mot de passe</label><input id="lp" type="password" autocomplete="current-password"><p id="le" class="mu" style="color:var(--dg)"></p><button class="p" id="lg" style="width:100%">Se connecter</button></div>`;
+  const go=async()=>{try{await api("login","POST",{username:$("#lu").value,password:$("#lp").value});loginMsg="";await init()}catch(e){$("#le").textContent=e.net?"Pas de connexion : la première connexion nécessite Internet.":e.message}};
+  $("#lg").onclick=go;$("#lp").onkeydown=e=>{if(e.key==="Enter")go()};
+}
+
+function draw(){
+  if(!me){loginView();return}
+  const ok=myDoc&&myDoc.status==="active";
+  const n=mineOut().length;
+  let h=`<div class="top"><h1>PK Services</h1><span class="mu">${esc(myDoc?.name||"")} · <span class="b">${admin?"Administrateur":"Utilisateur"}</span> ${ip?`<button id="ins">Installer l'application</button> `:""}<button id="out">Déconnexion</button></span></div>`;
+  if(off)h+=`<div class="bn w">📴 Hors connexion : vos factures sont enregistrées sur ce téléphone.${n?` ${n} en attente d'envoi.`:""}</div>`;
+  else if(n)h+=`<div class="bn">${syncing?"Envoi en cours…":`${n} facture(s) en attente d'envoi. <button id="sy">Envoyer maintenant</button>`}</div>`;
+  if(!ok){h+=`<div class="c"><h2>${myDoc?.status==="blocked"?"Compte désactivé":"Compte en attente"}</h2><p class="mu">${myDoc?.status==="blocked"?"L'administrateur a désactivé votre compte.":"L'administrateur doit activer votre compte avant que vous puissiez créer des factures."}</p></div>`;$("#app").innerHTML=h;return}
+  h+=`<div class="tabs"><button data-t="new" class="${tab==="new"?"on":""}">Nouvelle facture</button><button data-t="list" class="${tab==="list"?"on":""}">${admin?"Toutes les factures":"Mes factures"}</button>${admin?`<button data-t="usr" class="${tab==="usr"?"on":""}">Utilisateurs</button>`:""}</div>`;
+  h+= tab==="new"?vNew():tab==="list"?vList():vUsr();
+  const f=document.activeElement,id=f&&f.id,ss=f&&f.selectionStart;
+  $("#app").innerHTML=h;
+  if(id){const e=document.getElementById(id);if(e){e.focus();try{e.setSelectionRange(ss,ss)}catch(_){}}}
+  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
+  bind();
+}
+
+function vNew(){
+  let h=`<div class="c"><h2>Nouvelle facture</h2><div class="g"><div><label>Activité</label><select id="act">${Object.entries(ACT).map(([k,v])=>`<option value="${k}" ${k===act?"selected":""}>${v.n}</option>`).join("")}</select></div>
+  <div><label>Devise</label><select id="cur"><option value="CDF" ${cur==="CDF"?"selected":""}>Franc congolais (FC)</option><option value="USD" ${cur==="USD"?"selected":""}>Dollar US ($)</option></select></div>
+  <div><label>Client</label><input id="cli" value="${esc(cli)}" placeholder="Nom du client"></div></div>
+  <label>Articles / services</label>`;
+  lines.forEach((l,i)=>{h+=`<div class="ln"><input id="d${i}" data-i="${i}" data-k="d" value="${esc(l.d)}" placeholder="Produit ou service" autocomplete="off">
+  <div class="r2"><div><label>Qté</label><input id="q${i}" data-i="${i}" data-k="q" inputmode="decimal" autocomplete="off" value="${esc(l.q)}" class="${isNaN(num(l.q))?"bad":""}"></div>
+  <div><label>Prix unitaire</label><input id="u${i}" data-i="${i}" data-k="u" inputmode="decimal" autocomplete="off" placeholder="0" value="${esc(l.u)}" class="${isNaN(num(l.u))?"bad":""}"></div>
+  <button data-rm="${i}" ${lines.length<2?"disabled":""} aria-label="Supprimer la ligne">✕</button></div>
+  <div class="amt">Montant : <b id="a${i}">${amt(l)}</b></div></div>`});
+  h+=`<button id="add">+ Ajouter une ligne</button><div class="tb"><span class="mu" id="nl"></span><div class="tot" id="tt">Total : ${fmt(tot(lines),cur)}</div></div><div><span class="cash">PAYEZ CASH</span></div>
+  <p class="mu">Attention : une fois envoyée, la facture ne peut plus être modifiée ni annulée.</p><button class="p" id="send" ${busy?"disabled":""}>Envoyer la facture</button></div>`;
+  return h;
+}
+
+function vList(){
+  const all=allInvs().filter(i=>admin||i.uid===me.id);
+  const L=all.filter(i=>flt==="all"||i.act===flt);
+  let h="";
+  if(admin){
+    const t={};all.forEach(i=>{const k=i.act;t[k]=t[k]||{CDF:0,USD:0};t[k][i.cur]+=i.total});
+    h+=`<div class="kp">${Object.entries(ACT).map(([k,v])=>`<div><b>${v.n}</b>${fmt((t[k]||{CDF:0}).CDF,"CDF")}<br>${fmt((t[k]||{USD:0}).USD,"USD")}</div>`).join("")}</div>`;
+  }
+  h+=`<div class="c"><div class="top"><h2>Factures (${L.length})</h2><select id="flt" style="width:auto"><option value="all">Toutes activités</option>${Object.entries(ACT).map(([k,v])=>`<option value="${k}" ${flt===k?"selected":""}>${v.n}</option>`).join("")}</select></div>
+  <div class="ov"><table><tr><th>N°</th><th>Date</th><th>Activité</th><th>Client</th>${admin?"<th>Par</th>":""}<th>Total</th><th></th></tr>`;
+  L.forEach(i=>{h+=`<tr><td>${esc(i.no)}${i.pending?` <span class="b w" ${i.rejected?`title="${esc(i.rejected)}"`:""}>${i.rejected?"Refusée":"À envoyer"}</span>`:""}</td><td>${dt(i.at)}</td><td>${esc(ACT[i.act]?.n)}</td><td>${esc(i.client)}</td>${admin?`<td>${esc(i.by)}</td>`:""}<td>${fmt(i.total,i.cur)}</td><td><button data-v="${esc(i.id)}">Voir</button></td></tr>`});
+  if(!L.length)h+=`<tr><td colspan="7" class="mu">Aucune facture.</td></tr>`;
+  return h+`</table></div></div>`;
+}
+
+function vUsr(){
+  let h=`<div class="c"><h2>Créer un compte utilisateur</h2><div class="g"><div><label>Nom complet</label><input id="nn"></div><div><label>Identifiant</label><input id="nu" autocapitalize="off"></div><div><label>Mot de passe (6 caractères min.)</label><input id="np"></div></div><button class="p" id="nc" style="margin-top:10px">Créer le compte</button></div>
+  <div class="c"><h2>Comptes utilisateurs</h2><div class="ov"><table><tr><th>Nom</th><th>Identifiant</th><th>Statut</th><th></th></tr>`;
+  users.filter(u=>u.id!==me.id).forEach(u=>{const a=u.status==="active";
+    h+=`<tr><td>${esc(u.name)}</td><td>${esc(u.username)}</td><td><span class="b ${a?"":"x"}">${a?"Actif":"Bloqué"}</span></td><td><button data-us="${u.id}" data-st="${a?"blocked":"active"}" class="${a?"d":"p"}">${a?"Bloquer":"Réactiver"}</button> <button data-rp="${u.id}">Nouveau mot de passe</button></td></tr>`});
+  if(users.length<2)h+=`<tr><td colspan="4" class="mu">Aucun utilisateur pour l'instant.</td></tr>`;
+  return h+`</table></div></div>`;
+}
+
+function bind(){
+  const $$=s=>document.querySelectorAll(s);
+  const a=$("#act");if(a)a.onchange=e=>{act=e.target.value};
+  const c=$("#cur");if(c)c.onchange=e=>{cur=e.target.value;draw()};
+  const cl=$("#cli");if(cl)cl.oninput=e=>{cli=e.target.value};
+  $$(".ln input").forEach(e=>{
+    e.oninput=()=>{lines[+e.dataset.i][e.dataset.k]=e.value;recalc()};
+    if(e.dataset.k!=="d"){   // quantité et prix : un toucher sélectionne tout le contenu, on remplace donc le 1 par défaut en tapant directement
+      const all=()=>{try{e.select();e.setSelectionRange(0,e.value.length)}catch(_){}};
+      e.onfocus=()=>{e._first=true;all()};
+      e.onclick=()=>{if(e._first){e._first=false;all()}};
+      e.onblur=()=>{e._first=false};
+    }
+  });
+  recalc();
+  $$("[data-rm]").forEach(b=>b.onclick=()=>{lines.splice(+b.dataset.rm,1);draw()});
+  const ad=$("#add");if(ad)ad.onclick=()=>{lines.push(newLine());draw();const e=document.getElementById("d"+(lines.length-1));if(e)e.focus()};
+  const sd=$("#send");if(sd)sd.onclick=send;
+  const f=$("#flt");if(f)f.onchange=e=>{flt=e.target.value;draw()};
+  $$("[data-v]").forEach(b=>b.onclick=()=>show(b.dataset.v));
+  $$("[data-us]").forEach(b=>b.onclick=async()=>{try{await api("users/"+b.dataset.us,"PATCH",{status:b.dataset.st});await load()}catch(e){alert(e.message)}});
+  $$("[data-rp]").forEach(b=>b.onclick=async()=>{const p=prompt("Nouveau mot de passe (6 caractères min.) :");if(!p)return;try{await api("users/"+b.dataset.rp,"PATCH",{password:p});alert("Mot de passe modifié.")}catch(e){alert(e.message)}});
+  const nc=$("#nc");if(nc)nc.onclick=async()=>{try{await api("users","POST",{name:$("#nn").value,username:$("#nu").value,password:$("#np").value});await load()}catch(e){alert(e.message)}};
+  const o=$("#out");if(o)o.onclick=async()=>{
+    const n=mineOut().length;
+    if(n&&!confirm(n+" facture(s) ne sont pas encore envoyées. Elles resteront sur ce téléphone et partiront à votre prochaine connexion. Se déconnecter ?"))return;
+    try{await api("logout","POST",{})}catch(e){if(e.net)return alert("Vous êtes hors connexion : la déconnexion complète est impossible pour le moment.")}
+    LS.del("pk_me");LS.del("pk_invs_"+me.id);LS.del("pk_users");me=null;invs=[];users=[];draw()};
+  const sy=$("#sy");if(sy)sy.onclick=()=>tick();
+  const ins=$("#ins");if(ins)ins.onclick=async()=>{if(!ip)return;ip.prompt();try{await ip.userChoice}catch(e){}ip=null;draw()};
+}
+
+function send(){
+  if(!cli.trim())return alert("Entrez le nom du client.");
+  const L=checkLines();if(!L)return;
+  if(!L.length)return alert("Ajoutez au moins une ligne.");
+  const total=Math.round(tot(L)*100)/100;
+  if(total<=0)return alert("Le total doit être supérieur à zéro.");
+  if(!confirm("Enregistrer cette facture de "+fmt(total,cur)+" ?\nElle ne pourra plus être modifiée ni annulée.\nSans Internet, elle sera envoyée à l'administrateur dès que la connexion reviendra."))return;
+  const at=Date.now(),ymd=new Date(at).toISOString().slice(2,10).replace(/-/g,"");
+  const inv={cid:newId(),no:ACT[act].p+"-"+ymd+"-"+rnd(5),act,cur,client:cli.trim(),lines:L.map(l=>({d:l.d.trim(),q:+l.q,u:+l.u})),total,uid:me.id,by:me.name,at};
+  outbox.push(inv);
+  if(!saveOut()){outbox.pop();return alert("La mémoire du téléphone est pleine : la facture n'a pas pu être enregistrée.")}
+  lines=[newLine()];cli="";tab="list";draw();show(inv.cid);
+  sync();
+}
+
+function show(id,n=0){
+  const i=allInvs().find(x=>String(x.id)===String(id));
+  if(!i){if(n<10)setTimeout(()=>show(id,n+1),400);return}
+  $("#invb").innerHTML=`<div style="font-size:22px;font-weight:700;color:#0b6e4f">PK SERVICES</div><h2 style="font-size:18px">FACTURE ${esc(i.no)}</h2><p><b>${esc(ACT[i.act]?.n)}</b><br>Date : ${dt(i.at)}<br>Client : ${esc(i.client)}<br>Établi par : ${esc(i.by)}</p>
+  <table><tr><th>Description</th><th>Qté</th><th>P.U.</th><th>Montant</th></tr>${i.lines.map(l=>`<tr><td>${esc(l.d)}</td><td>${l.q}</td><td>${fmt(l.u,i.cur)}</td><td>${fmt(l.q*l.u,i.cur)}</td></tr>`).join("")}</table>
+  <div class="tot">TOTAL : ${fmt(i.total,i.cur)}</div><span class="cash">PAYEZ CASH</span>
+  ${i.pending?`<p class="np" style="color:#8a5200;font-size:13px">⏳ Facture enregistrée sur ce téléphone, en attente d'envoi à l'administrateur.</p>`:""}
+  <div class="np" style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="p" onclick="pdf('${esc(i.id)}')">Télécharger PDF</button><button onclick="window.print()">Imprimer</button><button onclick="document.getElementById('inv').style.display='none'">Fermer</button></div>`;
+  $("#inv").style.display="flex";
+}
+
+async function pdf(id){
+  const i=allInvs().find(x=>String(x.id)===String(id));if(!i)return;
+  const J=window.jspdf&&window.jspdf.jsPDF;
+  if(!J){alert("Le PDF n'est pas disponible ici. Utilisez « Imprimer » puis « Enregistrer en PDF ».");return}
+  const f=(n,c)=>fmt(n,c).replace(/[\u202f\u00a0]/g," ");
+  const d=new J({unit:"mm",format:"a4"});let y=20;
+  d.setFont("helvetica","bold");d.setFontSize(20);d.setTextColor(11,110,79);d.text("PK SERVICES",15,y);
+  d.setTextColor(0);d.setFontSize(14);d.text("FACTURE "+i.no,195,y,{align:"right"});y+=10;
+  d.setFont("helvetica","normal");d.setFontSize(11);
+  [ACT[i.act].n,"Date : "+dt(i.at),"Client : "+i.client,"Etabli par : "+i.by].forEach(t=>{d.text(t,15,y);y+=6});
+  y+=4;d.setFont("helvetica","bold");d.text("Description",15,y);d.text("Qte",115,y,{align:"right"});d.text("P.U.",155,y,{align:"right"});d.text("Montant",195,y,{align:"right"});
+  d.line(15,y+2,195,y+2);y+=8;d.setFont("helvetica","normal");
+  i.lines.forEach(l=>{
+    if(y>270){d.addPage();y=20}
+    const t=d.splitTextToSize(l.d,85);d.text(t,15,y);
+    d.text(String(l.q),115,y,{align:"right"});d.text(f(l.u,i.cur),155,y,{align:"right"});d.text(f(l.q*l.u,i.cur),195,y,{align:"right"});
+    y+=6*t.length+1});
+  d.line(15,y,195,y);y+=8;d.setFont("helvetica","bold");d.setFontSize(14);d.text("TOTAL : "+f(i.total,i.cur),195,y,{align:"right"});
+  y+=14;d.setFontSize(13);d.setTextColor(11,110,79);d.setDrawColor(11,110,79);d.rect(15,y-7,42,11);d.text("PAYEZ CASH",18,y);
+  d.save("Facture-"+i.no+".pdf");
+}
+window.addEventListener("online",()=>{if(me)tick()});
+window.addEventListener("offline",()=>{off=true;if(me)draw()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&me)tick()});
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e;if(me)draw()});
+window.addEventListener("appinstalled",()=>{ip=null;if(me)draw()});
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+init();
+</script>
+</body>
+</html>
